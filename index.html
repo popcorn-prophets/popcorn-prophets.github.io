@@ -1,0 +1,98 @@
+---
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Popcorn Prophets</title>
+    <meta name="description" content="We win hackathons." />
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <style>
+      body {
+        max-width: 34em;
+        margin: 3em auto;
+        padding: 0 1em;
+        font:
+          1.125em/1.5 system-ui,
+          sans-serif;
+        color: #2b1d0e;
+        background: #f0ede8;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 0.75em;
+      }
+      h1,
+      h2 {
+        line-height: 1.1;
+      }
+      h1 {
+        margin: 0;
+      }
+      h2 {
+        margin: 2em 0 0.5em;
+        font-size: 1.25em;
+      }
+      ul {
+        margin: 0.5em 0;
+        padding-left: 1.25em;
+      }
+      li::marker,
+      a {
+        color: #e8880a;
+      }
+      a:hover {
+        color: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="logo.svg" alt="" width="64" height="64" />
+      <div>
+        <h1>Popcorn Prophets</h1>
+        Pop, push, peek
+      </div>
+    </header>
+    {%- assign wins = site.data.events | where_exp: "event", "event.result" %}
+    <p>We win hackathons. {{ wins.size }} and counting.</p>
+
+    {%- assign years = wins | group_by: "year" %} {%- for year in years %}
+    <h2>{{ year.name }}</h2>
+    <ul>
+      {%- for event in year.items %}
+      <li><strong>{{ event.result }}</strong>, {{ event.name }}</li>
+      {%- endfor %}
+    </ul>
+    {% endfor %}
+    <h2>Prophets</h2>
+    <ul>
+      {%- for user in site.data.prophets %}
+      <li>
+        <a href="https://github.com/{{ user }}">{{ user }}</a>{% if
+        site.data.nicknames[user] %} ({{ site.data.nicknames[user] }}){% endif
+        %}
+      </li>
+      {%- endfor %}
+    </ul>
+
+    <p>Also competed with us:</p>
+    <ul>
+      {%- assign shared = site.data.events | where_exp: "event", "event.with" %}
+      {%- assign users = "" | split: "" %} {%- for event in shared %} {%- assign
+      users = users | concat: event.with | uniq %} {%- endfor %} {%- for user in
+      users %} {%- assign joined = shared | where_exp: "event", "event.with
+      contains user" %}
+      <li>
+        <a href="https://github.com/{{ user }}">{{ user }}</a>{% if
+        site.data.nicknames[user] %} ({{ site.data.nicknames[user] }}){% endif
+        %} {%- for event in joined -%} , {{ event.short | default: event.name }}
+        {{ event.year }} {%- endfor %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </body>
+</html>

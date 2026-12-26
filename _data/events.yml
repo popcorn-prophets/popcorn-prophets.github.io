@@ -1,0 +1,38 @@
+# Newest first.
+# result: leave out if we didn't place; the event then won't show as a win.
+# short: optional shorter name for the "Also competed with us" list.
+# with: GitHub usernames of one-off teammates.
+
+- name: Hack Iloilo
+  year: 2026
+  result: Champion
+  with: [aya-not-found, ysxiaixsy]
+
+- name: Hack4Gov
+  year: 2026
+  result: 1st Runner-Up
+  with: [ezerssss]
+
+- name: RELX REPH AI Summit Hackathon
+  year: 2026
+  result: 1st Runner-Up
+
+- name: Quantum Computing and Cybersecurity Hackathon (Visayas)
+  short: Quantum
+  year: 2026
+  result: Champion
+  with: [d3nzus, llaollao902]
+
+- name: KomsaiHack
+  year: 2026
+  with: [llaollao902, TheAbyssStaresBack]
+
+- name: TrackTech
+  year: 2026
+  result: Champion
+  with: [Hiagyl, Jmbriz123]
+
+- name: Hack4Gov
+  year: 2025
+  result: 1st Runner-Up
+  with: [Hiagyl]
